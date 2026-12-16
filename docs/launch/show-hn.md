@@ -6,6 +6,8 @@ Nothing here has been posted. Read Hacker News's current Show HN rules (linked f
 
 **URL field:** https://quanta-universe.vercel.app/play/ (straight into the app; the landing page is the fallback if you would rather lead with the film). HN readers prefer something they can try at once. A "Show HN" must be something people can run, and this is.
 
+**Read this first.** HN's Show HN guidelines (checked 16 Dec 2026) now say the project must be something you have "worked on personally and which you're around to discuss", and warn against "quickly-generated one-offs; anybody can do that now". Quanta was built quickly with an AI assistant, so: say so up front (the first comment does), know the code and the physics well enough to answer hard questions yourself, and consider posting only after you have spent real time with it and made changes of your own. A Show HN that looks like an undisclosed AI one-off tends to be flagged.
+
 **Rules to keep to:** do not ask anyone for upvotes, in public or in private. Do not share the HN link with friends and ask them to vote; tell them it exists if they are curious and leave it there. Reply to comments yourself, in your own words.
 
 ---
@@ -38,6 +40,8 @@ Counted: primary = 66 characters, second alternate = 75, third alternate = 74 (l
 
 ```
 Hi HN, I made this. Quanta is a living field of complex numbers that runs on your GPU in the browser, with creatures and a synth on top. https://quanta-universe.vercel.app/play/ (source: https://github.com/MadaraUchiha-tech/quanta, MIT).
+
+How it was made: Built with heavy help from Claude Code, an AI coding assistant. I'm here to answer questions about the physics, the code and how working that way went.
 
 What it is: each cell holds a complex number ψ, drawn as brightness = |ψ| and colour = phase. The dynamics are a discrete complex Ginzburg–Landau equation with a "chiral twist" on the neighbour coupling, plus a Lenia-style growth term driven by neighbour interference. A fragment shader does the update. The grid is small, at most 560 × 360 cells on desktop and smaller on phones, and is scaled up to the screen.
 

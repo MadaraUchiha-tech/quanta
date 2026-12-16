@@ -40,7 +40,7 @@ A living quantum-inspired field in your browser where creatures evolve and the p
 Body: none (link posts have no body). If the sub allows a creator comment, post this as the first comment:
 
 ```
-I made this. Press "Enter with sound" and try the Vortex tool: drag across the field. Open Laws (L) to turn the physics dials yourself. No sign-up and nothing is tracked. Source: https://github.com/MadaraUchiha-tech/quanta
+I made this (built with heavy help from Claude Code, an AI coding assistant). Press "Enter with sound" and try the Vortex tool: drag across the field. Open Laws (L) to turn the physics dials yourself. No sign-up and nothing is tracked. Source: https://github.com/MadaraUchiha-tech/quanta
 ```
 
 ---
@@ -60,7 +60,7 @@ Quanta: a GPU complex Ginzburg–Landau field where neural creatures evolve and 
 Body:
 
 ```
-I made a browser toy called Quanta. Every cell holds a complex number ψ (brightness = |ψ|, colour = phase). The update is a discrete complex Ginzburg–Landau equation with a chiral twist on the neighbour coupling, plus a Lenia-style growth term, in a fragment shader.
+I made a browser toy called Quanta (built with heavy help from Claude Code, an AI coding assistant). Every cell holds a complex number ψ (brightness = |ψ|, colour = phase). The update is a discrete complex Ginzburg–Landau equation with a chiral twist on the neighbour coupling, plus a Lenia-style growth term, in a fragment shader.
 
 On top of that:
 - creatures with 12→8→5 neural networks that read the field, eat brightness, emit waves, hunt and breed
@@ -94,7 +94,7 @@ Body: none, or one line: `Made with WebGL2. It runs live in your browser.`
 First comment:
 
 ```
-I made this. Each cell holds a complex number; brightness is its size and colour is its phase. The laws that drive it, thirteen constants, are scored and mutated by the universe itself about every 20 seconds, and the music is generated from the state of the field. Nothing is scripted in the app; the film uses a few scripted events. Run it yourself, no sign-up: https://quanta-universe.vercel.app/play/ . Source: https://github.com/MadaraUchiha-tech/quanta
+I made this (built with heavy help from Claude Code, an AI coding assistant). Each cell holds a complex number; brightness is its size and colour is its phase. The laws that drive it, thirteen constants, are scored and mutated by the universe itself about every 20 seconds, and the music is generated from the state of the field. Nothing is scripted in the app; the film uses a few scripted events. Run it yourself, no sign-up: https://quanta-universe.vercel.app/play/ . Source: https://github.com/MadaraUchiha-tech/quanta
 ```
 
 ---
@@ -144,7 +144,7 @@ Quanta: a WebGL2 complex Ginzburg–Landau field with float render targets, crea
 Body:
 
 ```
-I made Quanta, a browser app where the simulation state (a complex number per cell) lives in float textures and is advanced by a fragment shader, then drawn as domain colouring (brightness = |ψ|, colour = phase).
+I made Quanta (built with heavy help from Claude Code, an AI coding assistant), a browser app where the simulation state (a complex number per cell) lives in float textures and is advanced by a fragment shader, then drawn as domain colouring (brightness = |ψ|, colour = phase).
 
 Some details that might interest this sub:
 - It needs WebGL2 with float render targets. It shows an explanation screen when that is missing instead of failing quietly.
@@ -204,7 +204,7 @@ Quanta: toy neuroevolution plus evolving physical laws in a browser CA (not clai
 Body:
 
 ```
-I built a browser toy in which two things evolve at different timescales.
+I built a browser toy (built with heavy help from Claude Code, an AI coding assistant) in which two things evolve at different timescales.
 
 Fast: creatures with 12→8→5 networks that read a coarse view of a complex-valued field. They eat brightness, emit waves, hunt other species and breed. Offspring get mutated weights, and now and then a mutation founds a new species (up to about 380 alive, 8 colours × 6 shapes). There is no learning within a lifetime, only mutation and selection.
 
@@ -225,7 +225,7 @@ r/Physics is, as I understand it, strict about self-promotion and has rules abou
 Modmail draft:
 
 ```
-Hello, I made a free, open-source browser toy that animates a classical complex Ginzburg–Landau field with some quantum-flavoured rules (Born-rule-style collapse, tunnelling, a mirror "entanglement" constraint). It is explicitly not a simulation of quantum mechanics. Would a post about it be acceptable here, and if so under which flair or thread? If not, I will not post it. Thank you.
+Hello, I made a free, open-source browser toy (built with heavy help from Claude Code, an AI coding assistant) that animates a classical complex Ginzburg–Landau field with some quantum-flavoured rules (Born-rule-style collapse, tunnelling, a mirror "entanglement" constraint). It is explicitly not a simulation of quantum mechanics. Would a post about it be acceptable here, and if so under which flair or thread? If not, I will not post it. Thank you.
 ```
 
 If approved, title:

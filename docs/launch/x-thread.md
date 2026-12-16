@@ -84,7 +84,7 @@ Alt text: Spiral waves drawn as interference fringes, with the current key and c
 Asset: `site/assets/closing.jpg`
 
 ```
-No server, no account, no analytics. It works offline and on phones. About 2,600 lines of plain JavaScript and WebGL2, MIT licensed.
+No server, no account, no analytics. Works offline and on phones. Plain JavaScript and WebGL2, MIT licensed, built with Claude Code.
 
 Play: https://quanta-universe.vercel.app/play/
 Source: https://github.com/MadaraUchiha-tech/quanta

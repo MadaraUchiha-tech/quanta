@@ -48,7 +48,7 @@ Choose from what Product Hunt offers when you submit. Good fits, in order of pre
 Post it the moment the page goes live.
 
 ```
-Hi Product Hunt, I'm the maker of Quanta.
+Hi Product Hunt, I'm the maker of Quanta. Built with heavy help from Claude Code, an AI coding assistant, and I'm happy to talk about how that went.
 
 The idea: a simulated universe that judges its own laws of physics and keeps changing them. Every point on screen holds a complex number (brightness is its size, colour is its phase). Neural creatures live in the field, eating, hunting and breeding with mutated brains. Every epoch, about 20 seconds, the universe scores its own laws and mutates the next set from the best it has found. Everything it does is turned into music as it goes.
 

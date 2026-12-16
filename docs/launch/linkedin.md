@@ -11,7 +11,7 @@ Nothing here has been posted. Post it as yourself (first person), from your own 
 ## Post
 
 ```
-I made a universe that rewrites its own physics, and it runs in a browser tab.
+I made a universe that rewrites its own physics, and it runs in a browser tab. Built with heavy help from Claude Code, an AI coding assistant.
 
 Quanta is a field of complex numbers on the GPU. Neural creatures live in it, thirteen constants define its physics, and every ~20 seconds the universe scores how interesting its laws were and mutates the next set from the best so far. A synth turns all of it into music.
 
@@ -39,4 +39,4 @@ Source: https://github.com/MadaraUchiha-tech/quanta
 
 ## Counts
 
-Post body: 1200 characters (target about 1,200). First comment is separate. LinkedIn's post limit is higher, but only the first few lines show before "see more", so the first two lines carry the hook.
+Post body: about 1,260 characters. First comment is separate. LinkedIn's post limit is higher, but only the first few lines show before "see more", so the first two lines carry the hook.
