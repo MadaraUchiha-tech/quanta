@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>QUANTA audio offline check</title>
+<script type="module">
+import { SoundEngine, SCALES } from '/site/js/audio.js';
+
+const SR = 44100, SECONDS = 20;
+window.__result = null;
+
+const chords = [
+  [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [50, 57, 62, 65], [57, 60, 64, 69],
+];
+const scale = SCALES[3][1];
+
+function scoreFn(t) {
+  const k = Math.floor(t / 4);
+  const s = {
+    root: 45 - (k % 2) * 5, scale,
+    chord: chords[k % chords.length],
+    pad: 0.8, bass: 0.7, bright: 0.35 + 0.3 * Math.sin(t * 0.4) ** 2, noise: 0.5,
+    bpm: 96, arp: 0.35, cues: [], sweep: false,
+  };
+  const idx = Math.round(t * 2);
+  // a few cues every 1.5 s, a burst at 9 s (stress the voice limiter), one sweep at 12 s
+  if (idx % 3 === 0) s.cues.push([s.root + 24 + scale[idx % scale.length], 0.6, idx % 2]);
+  if (idx % 7 === 0) s.cues.push([s.root + 12, 0.8, 2]);
+  if (t === 9) for (let i = 0; i < 20; i++) s.cues.push([s.root + 36 + scale[i % scale.length], 1.0, 1]);
+  if (t === 12) s.sweep = true;
+  return s;
+}
+
+async function main() {
+  const ctx = new OfflineAudioContext(2, SR * SECONDS, SR);
+  const eng = new SoundEngine({ context: ctx, seed: 1234 });
+  await eng.start();
+  const buf = await eng.renderOffline(SECONDS, scoreFn);
+  const chans = [buf.getChannelData(0), buf.getChannelData(1)];
+  let peak = 0, nan = 0, maxJump = 0, maxJumpAt = 0;
+  const rms = [];
+  for (let w = 0; w < SECONDS; w++) {
+    let acc = 0;
+    for (const d of chans) {
+      for (let i = w * SR; i < (w + 1) * SR; i++) {
+        const x = d[i];
+        if (!Number.isFinite(x)) { nan++; continue; }
+        acc += x * x;
+        if (Math.abs(x) > peak) peak = Math.abs(x);
+        if (i > 0) { const j = Math.abs(x - d[i - 1]); if (Number.isFinite(d[i - 1]) && j > maxJump) { maxJump = j; maxJumpAt = i / SR; } }
+      }
+    }
+    rms.push(Math.sqrt(acc / (2 * SR)));
+  }
+  eng.dispose();
+  window.__result = { peak, rms, maxJump, maxJumpAt, nan, sampleRate: buf.sampleRate, channels: buf.numberOfChannels, length: buf.length };
+}
+main().catch((e) => { window.__result = { error: String(e && e.stack || e) }; });
+</script>

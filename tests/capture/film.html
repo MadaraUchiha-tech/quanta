@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/css/base.css">
+<style>html,body{margin:0;background:#09081a}#c{width:1280px;height:720px;display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+// Scripted 40-second film, rendered frame by frame from the real engine.
+import { Runtime } from '/js/runtime.js';
+import { Rule } from '/js/engine/rule.js';
+import { SoundEngine } from '/js/audio.js';
+
+const FPS = 30, SECONDS = 40, STEPS_PER_FRAME = 4;
+await document.fonts.load('600 64px "STIX Two Text"');
+await document.fonts.load('italic 400 32px "STIX Two Text"');
+await document.fonts.load('500 24px "Hanken Grotesk"');
+const rt = new Runtime(document.getElementById('c'), { rule: Rule.preset(3), seed: 20261216, maxW: 400, maxH: 230 });
+rt.view = 1;
+const W = () => rt.world;
+W().auto = false;
+W().lockLaws = true;
+for (let i = 0; i < 160; i++) W().tick(4);   // let the spirals form before the first frame
+W().life.agents.splice(0, Math.floor(W().life.agents.length * 0.6));
+W().cues = [];
+const out = document.createElement('canvas');
+out.width = 1280; out.height = 720;
+const ctx = out.getContext('2d');
+const scores = [];
+
+// storyboard: [time, action]
+const at = [];
+const ev = (t, fn) => at.push([Math.round(t * FPS), fn]);
+const gx = (fx) => fx * W().w, gy = (fy) => (1 - fy) * W().h;
+ev(5.6, () => { rt.view = 0; });
+for (let i = 0; i < 7; i++) ev(6.2 + i * 0.22, () => W().vortexAt(gx(0.25 + i * 0.08), gy(0.55 - Math.sin(i) * 0.1), 9));
+ev(11.6, () => W().panspermia(gx(0.3), gy(0.4), true));
+ev(12.2, () => W().panspermia(gx(0.62), gy(0.58), true));
+ev(12.8, () => W().panspermia(gx(0.5), gy(0.3), true));
+ev(17.6, () => W().entangle(gx(0.28), gy(0.35), true));
+ev(19.6, () => W().measure(gx(0.7), gy(0.45), true));
+ev(23.6, () => { W().setRule(Rule.preset(0), false); W().say('Epoch 2: physics mutates', 'law'); W().sweep = true; });
+ev(26.8, () => W().drift());
+ev(29.4, () => { W().setRule(Rule.preset(1), false); rt.view = 1; });
+ev(33.0, () => W().fluctuation(gx(0.55), gy(0.5)));
+
+const captions = [
+  [6.0, 11.2, 'Every point holds a complex number.', 'Brightness is its size, colour is its phase.'],
+  [11.6, 17.2, 'Creatures with tiny neural brains', 'eat, hunt, breed and evolve.'],
+  [17.6, 23.2, 'Entangle two regions and one mirrors the other.', 'Measure a region and it collapses.'],
+  [23.6, 29.2, 'Every epoch, the universe', 'rewrites its own laws of physics.'],
+  [29.6, 35.0, 'And everything you see', 'becomes music.'],
+];
+const fade = (t, a, b, f = 0.6) => Math.max(0, Math.min(1, (t - a) / f, (b - t) / f));
+
+function overlay(t) {
+  ctx.drawImage(rt.canvas, 0, 0, 1280, 720);
+  ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(9,8,26,0.95)';
+  // opening title
+  const ta = fade(t, 0.5, 5.4, 0.9);
+  if (ta > 0) {
+    ctx.fillStyle = `rgba(9,8,26,${0.35 * ta})`; ctx.fillRect(0, 0, 1280, 720);
+    ctx.globalAlpha = ta; ctx.textAlign = 'center'; ctx.shadowBlur = 40;
+    ctx.fillStyle = '#ede8ff'; ctx.font = '600 112px "STIX Two Text"'; ctx.fillText('Quanta', 640, 360);
+    ctx.font = 'italic 400 34px "STIX Two Text"'; ctx.fillText('a universe that rewrites its own physics', 640, 420);
+    ctx.globalAlpha = 1;
+  }
+  for (const [a, b, l1, l2] of captions) {
+    const al = fade(t, a, b);
+    if (al <= 0) continue;
+    const grad = ctx.createLinearGradient(0, 500, 0, 720);
+    grad.addColorStop(0, 'rgba(9,8,26,0)'); grad.addColorStop(1, `rgba(9,8,26,${0.75 * al})`);
+    ctx.fillStyle = grad; ctx.fillRect(0, 500, 1280, 220);
+    ctx.globalAlpha = al; ctx.textAlign = 'left'; ctx.shadowBlur = 24; ctx.fillStyle = '#ede8ff';
+    ctx.font = '500 40px "STIX Two Text"'; ctx.fillText(l1, 64, 610);
+    ctx.fillText(l2, 64, 660);
+    ctx.globalAlpha = 1;
+  }
+  // law name, bottom right, like the app
+  ctx.shadowBlur = 16; ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(237,232,255,0.8)';
+  ctx.font = 'italic 400 26px "STIX Two Text"'; ctx.fillText(W().rule.name, 1216, 660);
+  // end card
+  const ea = fade(t, 35.4, 60, 1.0);
+  if (ea > 0) {
+    ctx.fillStyle = `rgba(9,8,26,${0.78 * ea})`; ctx.fillRect(0, 0, 1280, 720);
+    ctx.globalAlpha = ea; ctx.textAlign = 'center'; ctx.shadowBlur = 30; ctx.fillStyle = '#ede8ff';
+    ctx.font = '600 96px "STIX Two Text"'; ctx.fillText('Quanta', 640, 330);
+    ctx.font = '500 30px "Hanken Grotesk"'; ctx.fillStyle = '#f5d680'; ctx.fillText('madarauchiha-tech.github.io/quanta', 640, 400);
+    ctx.font = '400 24px "Hanken Grotesk"'; ctx.fillStyle = '#aaa3cf'; ctx.fillText('Free and open source. Runs in your browser.', 640, 448);
+    ctx.globalAlpha = 1;
+  }
+  ctx.shadowBlur = 0;
+}
+
+let f = 0;
+window.film = {
+  total: FPS * SECONDS,
+  /** advance n frames, return JPEG data URLs */
+  next(n) {
+    const frames = [];
+    for (let k = 0; k < n && f < FPS * SECONDS; k++, f++) {
+      for (const [fr, fn] of at) if (fr === f) fn();
+      W().tick(STEPS_PER_FRAME);
+      rt.sim.render(rt.view, W().life.agents, (id) => W().life.species.get(id), f / FPS);
+      if (f % (FPS / 2) === 0) scores.push(W().score());
+      overlay(f / FPS);
+      frames.push(out.toDataURL('image/jpeg', 0.92));
+    }
+    return frames;
+  },
+  /** render the soundtrack the run composed, as base64 16-bit stereo WAV */
+  async audio() {
+    const sr = 44100;
+    const octx = new OfflineAudioContext(2, sr * SECONDS, sr);
+    const eng = new SoundEngine({ context: octx, seed: 7 });
+    const buf = await eng.renderOffline(SECONDS, (t) => scores[Math.min(scores.length - 1, Math.round(t / 0.5))]);
+    const n = buf.length, L = buf.getChannelData(0), R = buf.getChannelData(1);
+    const bytes = new Uint8Array(44 + n * 4);
+    const dv = new DataView(bytes.buffer);
+    const w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); dv.setUint32(4, 36 + n * 4, true); w(8, 'WAVE'); w(12, 'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true); dv.setUint32(24, sr, true);
+    dv.setUint32(28, sr * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 4, true);
+    // fade the last second out
+    for (let i = 0; i < n; i++) {
+      const g = Math.min(1, (n - i) / sr);
+      dv.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L[i] * g)) * 32767, true);
+      dv.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R[i] * g)) * 32767, true);
+    }
+    let s = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  },
+};
+window.__filmReady = true;
+</script></body></html>

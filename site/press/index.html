@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press kit — Quanta</title>
+  <meta name="description" content="Facts, descriptions, images and video for writing about Quanta, a universe that rewrites its own physics.">
+  <meta name="theme-color" content="#09081a">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Quanta press kit">
+  <meta property="og:image" content="https://madarauchiha-tech.github.io/quanta/assets/og.jpg">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/landing.css">
+  <style>
+    .press-top { background: var(--vacuum); color: var(--text); padding: 22px clamp(18px, 4vw, 48px) clamp(40px, 7vw, 80px); }
+    .press-top nav { display: flex; justify-content: space-between; align-items: center; }
+    .press-top h1 { margin: clamp(36px, 7vw, 72px) 0 0.6rem; font-family: var(--serif); font-size: var(--step-4); font-weight: 500; line-height: 1.05; }
+    .press-top p { max-width: 60ch; color: #d9d3f2; font-size: var(--step-1); }
+    .facts { width: 100%; border-collapse: collapse; margin: 0.4rem 0 0; }
+    .facts th, .facts td { text-align: left; vertical-align: top; padding: 0.7rem 0; border-bottom: 1px solid rgba(23, 18, 58, 0.12); }
+    .facts th { width: 28%; font-family: var(--serif); font-weight: 600; padding-right: 1.4rem; color: var(--ink); }
+    .facts td { color: #2c2754; }
+    .copyblock { padding: 1.1rem 1.2rem; border-left: 3px solid var(--violet); background: rgba(154, 78, 194, 0.06); border-radius: 0 10px 10px 0; margin: 0 0 1.2rem; }
+    .copyblock p { margin: 0; }
+    .assets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+    .assets a { display: block; text-decoration: none; color: var(--ink); }
+    .assets img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--vacuum); }
+    .assets span { display: block; margin-top: 0.45rem; font-size: var(--step--1); color: var(--ink-dim); }
+    @media (max-width: 820px) { .assets { grid-template-columns: 1fr 1fr; } .facts th { width: 38%; } }
+  </style>
+</head>
+<body>
+  <header class="press-top">
+    <nav aria-label="Main"><a class="wordmark" href="../">Quanta</a><a class="btn small" href="../play/">Open the universe</a></nav>
+    <h1>Press kit</h1>
+    <p>Everything you need to write about Quanta. All images and video may be used freely in coverage. Please link to the live site.</p>
+  </header>
+  <main>
+    <section class="paper" aria-labelledby="facts">
+      <div class="wrap">
+        <h2 id="facts">Fact sheet</h2>
+        <table class="facts">
+          <tr><th scope="row">Name</th><td>Quanta</td></tr>
+          <tr><th scope="row">In one line</th><td>A universe that rewrites its own physics.</td></tr>
+          <tr><th scope="row">What it is</th><td>An interactive, self-evolving cellular automaton: a quantum-inspired complex field simulated on the GPU, with neural creatures that evolve inside it and a generative soundtrack.</td></tr>
+          <tr><th scope="row">Website</th><td><a href="https://madarauchiha-tech.github.io/quanta/">madarauchiha-tech.github.io/quanta</a></td></tr>
+          <tr><th scope="row">Source</th><td><a href="https://github.com/MadaraUchiha-tech/quanta">github.com/MadaraUchiha-tech/quanta</a>, MIT licence</td></tr>
+          <tr><th scope="row">Made by</th><td>MadaraUchiha-tech</td></tr>
+          <tr><th scope="row">Price</th><td>Free. No account, no ads, no tracking.</td></tr>
+          <tr><th scope="row">Platforms</th><td>Any recent browser with WebGL2: Chrome, Edge, Firefox and Safari, including iPhone and Android. Works offline and can be installed as an app.</td></tr>
+          <tr><th scope="row">Technology</th><td>Plain JavaScript, WebGL2 shaders and the Web Audio API. No framework and no build step. A terminal edition is written in pure Python.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="paper" aria-labelledby="desc">
+      <div class="wrap">
+        <h2 id="desc">Descriptions</h2>
+        <h3>Short</h3>
+        <div class="copyblock"><p>Quanta is a living quantum field in your browser. Neural creatures evolve inside it, its laws of physics mutate every epoch, and everything you see becomes music.</p></div>
+        <h3>Long</h3>
+        <div class="copyblock"><p>Quanta is a free, open-source browser toy that runs a quantum-inspired universe on your graphics card. Every point holds a complex number, drawn as colour and light, and evolves under a Ginzburg–Landau equation, the physics behind superconductors and lasers, so spiral waves and vortices form on their own. Creatures with small neural networks swim through it, eating light, hunting each other and splitting into new species. Every twenty seconds the universe scores its own laws of physics and mutates them, and a generative synthesiser turns the whole thing into ambient music. Visitors can seed vortices, entangle regions, edit all thirteen constants live, record clips and share any universe by link.</p></div>
+      </div>
+    </section>
+
+    <section class="paper" aria-labelledby="media">
+      <div class="wrap">
+        <h2 id="media">Images and video</h2>
+        <div class="assets">
+          <a href="../assets/quanta-film.mp4" download><img src="../assets/film-poster.jpg" alt="" loading="lazy"><span>The film, 40 seconds, 1280×720, MP4 with sound</span></a>
+          <a href="../assets/og.jpg" download><img src="../assets/og.jpg" alt="" loading="lazy"><span>Social card, 1200×630</span></a>
+          <a href="../assets/fig-field.jpg" download><img src="../assets/fig-field.jpg" alt="" loading="lazy"><span>The field, 1200×750</span></a>
+          <a href="../assets/fig-life.jpg" download><img src="../assets/fig-life.jpg" alt="" loading="lazy"><span>Creatures and species, 1200×750</span></a>
+          <a href="../assets/fig-laws.jpg" download><img src="../assets/fig-laws.jpg" alt="" loading="lazy"><span>The laws panel, 1200×750</span></a>
+          <a href="../assets/fig-sound.jpg" download><img src="../assets/fig-sound.jpg" alt="" loading="lazy"><span>Fringes view with sound on, 1200×750</span></a>
+          <a href="../assets/closing.jpg" download><img src="../assets/closing.jpg" alt="" loading="lazy"><span>Wide still, 1600×900</span></a>
+          <a href="../assets/quanta.gif" download><img src="../assets/quanta.gif" alt="" loading="lazy"><span>Animated GIF, 4 seconds, 480 px</span></a>
+          <a href="../assets/icon-512.png" download><img src="../assets/icon-512.png" alt="" loading="lazy" style="object-fit:contain;padding:1rem"><span>App icon, 512×512 PNG</span></a>
+        </div>
+        <p>The icon is also available as <a href="../assets/icon.svg" download>SVG</a>. Everything here can be regenerated from the source with <code>node tools/capture.mjs</code>.</p>
+      </div>
+    </section>
+
+    <section class="paper" aria-labelledby="contact">
+      <div class="wrap">
+        <h2 id="contact">Contact</h2>
+        <p>For questions, interviews or corrections, <a href="https://github.com/MadaraUchiha-tech/quanta/issues/new">open an issue on GitHub</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><p>Quanta is released under the MIT licence. Type is STIX Two and Hanken Grotesk under the SIL Open Font License.</p></footer>
+</body>
+</html>

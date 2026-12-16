@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/css/base.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#09081a}
+#c{position:absolute;inset:0;width:1200px;height:630px}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,8,26,.88) 0%,rgba(9,8,26,.55) 48%,rgba(9,8,26,0) 75%)}
+.t{position:absolute;left:72px;top:150px;width:640px;color:#ede8ff}
+.t b{display:block;font:600 40px var(--serif);margin-bottom:22px}
+.t h1{margin:0;font:500 76px/1.02 var(--serif);letter-spacing:-.015em}
+.t p{margin:26px 0 0;font:500 26px/1.4 var(--sans);color:#d9d3f2}
+.t small{display:block;margin-top:30px;font:600 22px var(--sans);color:#f5d680}
+</style></head>
+<body><canvas id="c"></canvas><div class="shade"></div>
+<div class="t"><b>Quanta</b><h1>A universe that rewrites its own physics.</h1><p>Evolving neural creatures and generative music, live in your browser.</p><small>madarauchiha-tech.github.io/quanta</small></div>
+<script type="module">
+import { Runtime } from '/js/runtime.js';
+import { Rule } from '/js/engine/rule.js';
+const rt = new Runtime(document.getElementById('c'), { rule: Rule.preset(3), seed: 99, maxW: 400, maxH: 210 });
+rt.view = 1;
+rt.world.auto = false;
+for (let i = 0; i < 360; i++) rt.world.tick(4);
+rt.sim.render(1, rt.world.life.agents, (id) => rt.world.life.species.get(id), 1);
+await document.fonts.ready;
+window.__ogReady = true;
+</script></body></html>
