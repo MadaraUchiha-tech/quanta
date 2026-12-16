@@ -1,5 +1,5 @@
 // Minimal headless-Chrome driver over the DevTools Protocol (no dependencies).
-// Serves site/ at "/" exactly as GitHub Pages will, and tests/ at "/__tests/".
+// Serves site/ at "/" exactly as the host (Vercel) does, and tests/ at "/__tests/".
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

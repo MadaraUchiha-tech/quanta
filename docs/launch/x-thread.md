@@ -86,7 +86,7 @@ Asset: `site/assets/closing.jpg`
 ```
 No server, no account, no analytics. It works offline and on phones. About 2,600 lines of plain JavaScript and WebGL2, MIT licensed.
 
-Play: https://madarauchiha-tech.github.io/quanta/play/
+Play: https://quanta-universe.vercel.app/play/
 Source: https://github.com/MadaraUchiha-tech/quanta
 ```
 
@@ -104,7 +104,7 @@ Every Quanta universe has a name, like Ψ-7F3A, and a link that recreates it: th
 
 This one is Ψ-C75B. Where does it go from here?
 
-https://madarauchiha-tech.github.io/quanta/play/#u=AVVVWZmLooeHqqqAAL1wTM2AAImZgAARERmaAAAABA
+https://quanta-universe.vercel.app/play/#u=AVVVWZmLooeHqqqAAL1wTM2AAImZgAARERmaAAAABA
 ```
 
 ### Standalone B (T+5 or later): a thing to try
@@ -115,7 +115,7 @@ Try this in Quanta: pick the Entangle tool, drag out a region, then draw in it.
 
 Its mirror image on the far side of the screen copies every move, as the complex conjugate. Then use Measure and watch one side collapse.
 
-https://madarauchiha-tech.github.io/quanta/play/
+https://quanta-universe.vercel.app/play/
 ```
 
 ### Standalone C (T+7 or later): how it is built

@@ -129,7 +129,7 @@ await check('landing page renders its live hero', async (page) => {
   await page.waitFor('window.__hero?.world.steps > 120');
   const links = await page.eval('[...document.querySelectorAll("a[href]")].map(a => a.getAttribute("href"))');
   assert.ok(links.some((h) => h.startsWith('play/')), 'links to the app');
-  assert.ok(!links.some((h) => h.startsWith('/')), 'no root-absolute links (GitHub Pages subpath)');
+  assert.ok(!links.some((h) => h.startsWith('/')), 'no root-absolute links (the site must work under any base path)');
   await shot(page, 'landing-hero.png');
 }, { width: 1440, height: 900 });
 

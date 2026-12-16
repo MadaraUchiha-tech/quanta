@@ -2,7 +2,7 @@
 
 Draft launch and advertising material for Quanta, "a universe that rewrites its own physics."
 
-Live: https://madarauchiha-tech.github.io/quanta/ . App: https://madarauchiha-tech.github.io/quanta/play/ . Press kit: https://madarauchiha-tech.github.io/quanta/press/ . Source: https://github.com/MadaraUchiha-tech/quanta (MIT).
+Live: https://quanta-universe.vercel.app/ . App: https://quanta-universe.vercel.app/play/ . Press kit: https://quanta-universe.vercel.app/press/ . Source: https://github.com/MadaraUchiha-tech/quanta (MIT).
 
 **Nothing in this folder has been posted, sent or submitted anywhere.** These are drafts for the creator to read, change and publish by hand, under their own account, in their own voice. The facts in them come from the landing page, the app page, the film storyboard and the engine source. There are no quotes, testimonials, user numbers, press coverage or awards in the kit, because none exist. If you add any, they must be real.
 
@@ -22,7 +22,7 @@ Live: https://madarauchiha-tech.github.io/quanta/ . App: https://madarauchiha-te
 
 ## Before you post: checklist
 
-1. **Verify the live URLs.** Open https://madarauchiha-tech.github.io/quanta/ , https://madarauchiha-tech.github.io/quanta/play/ and https://madarauchiha-tech.github.io/quanta/press/ in a fresh browser profile (no cache). Check the film plays, the links work and the source link opens the repository.
+1. **Verify the live URLs.** Open https://quanta-universe.vercel.app/ , https://quanta-universe.vercel.app/play/ and https://quanta-universe.vercel.app/press/ in a fresh browser profile (no cache). Check the film plays, the links work and the source link opens the repository.
 2. **Test on a phone.** At least one iPhone and one Android phone. Check "Enter with sound", the sound itself, the tools, Share, Record, Save image, and offline use after a first visit.
 3. **Check the link previews.** Paste the landing page URL into a draft post on X and LinkedIn and look at the card. Check it with the Facebook Sharing Debugger and LinkedIn's Post Inspector, or a general Open Graph checker. The image is `site/assets/og.jpg` (1200 × 630). If a preview is stale, use the tool's "scrape again" option.
 4. **Have the film ready to upload natively.** `site/assets/quanta-film.mp4` (40 s, 1280 × 720, 16.3 MB) on your computer, not a link, for X, LinkedIn and Reddit. Keep `quanta.gif` and the figure images alongside.

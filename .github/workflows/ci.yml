@@ -37,7 +37,9 @@ jobs:
       - name: Terminal edition smoke test
         run: python3 terminal/quanta.py --headless 120 --size 60x20 --seed 1 > /dev/null
 
-  deploy:
+  # The site itself is deployed by Vercel on every push to main (https://quanta-universe.vercel.app).
+  # GitHub Pages only serves a forwarding page so old madarauchiha-tech.github.io/quanta links keep working.
+  pages-redirect:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-latest
@@ -52,6 +54,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .github/pages-redirect
       - id: deployment
         uses: actions/deploy-pages@v4

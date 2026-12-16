@@ -18,10 +18,10 @@ Nothing in this plan is automatic. Every post is a draft that you review and pub
 ## Before launch
 
 ### T-7, Tue 29 Dec: freeze and verify
-- Open https://madarauchiha-tech.github.io/quanta/ and https://madarauchiha-tech.github.io/quanta/play/ on desktop Chrome, Firefox and Safari. Watch the film on the landing page.
+- Open https://quanta-universe.vercel.app/ and https://quanta-universe.vercel.app/play/ on desktop Chrome, Firefox and Safari. Watch the film on the landing page.
 - Test on at least one iPhone (Safari) and one Android phone (Chrome), and one older or cheaper phone if you can get one. Test Sound, Record, Share, Save image, and installing it as an app. Test offline: open once, switch on airplane mode, reopen.
 - Test the unsupported path: open it in a browser with hardware acceleration off to see the "This browser can't run the universe" screen.
-- Check the link previews (see the README checklist). Check the press page at https://madarauchiha-tech.github.io/quanta/press/ loads and its asset links work.
+- Check the link previews (see the README checklist). Check the press page at https://quanta-universe.vercel.app/press/ loads and its asset links work.
 - Check the GitHub repo front page: description, topics, a social preview image (use `site/assets/og.jpg`), the README's first screen, the licence file, and that CI is green.
 
 ### T-6, Wed 30 Dec: assets
@@ -33,7 +33,7 @@ Nothing in this plan is automatic. Every post is a draft that you review and pub
 - Send the link to 5 to 10 people, mixed devices: iPhone, Android, Windows, Mac, a Linux user if you know one. Use a personal message, not a broadcast.
 - Ask for three things: does it start, how did it feel on your device, what was confusing. Ask for browser and device when something breaks.
 - Do not ask them to post, star or vote.
-- Suggested message: "I've made a thing and I'd like you to break it before anyone else sees it. It is a universe that rewrites its own physics: https://madarauchiha-tech.github.io/quanta/play/ . Choose 'Enter with sound'. If anything is slow, hot, broken or confusing, tell me your phone or laptop and browser."
+- Suggested message: "I've made a thing and I'd like you to break it before anyone else sees it. It is a universe that rewrites its own physics: https://quanta-universe.vercel.app/play/ . Choose 'Enter with sound'. If anything is slow, hot, broken or confusing, tell me your phone or laptop and browser."
 
 ### T-4, Fri 1 Jan: fix, lurk
 - Fix what round 1 found. Note anything you will not fix, with a one-line reason, so you can answer it later.
@@ -121,7 +121,7 @@ If any of these has a rule against self-submission, respect it and skip it.
 - **GitHub stars, forks, issues and discussions.** Record the number before launch and note it each evening of launch week.
 - **GitHub's own traffic page** for the repository (Insights, then Traffic) shows views, unique visitors, clones and top referrers for about the last 14 days. It covers the repository, not the Pages site. Take a screenshot each day because it only keeps a short window.
 - **Platform numbers** you can read yourself: Hacker News points and comments, Product Hunt upvotes and comments, Reddit score and comment count, and X and LinkedIn impressions from the platforms' own analytics.
-- **Pages traffic is not tracked.** The app has no analytics by design, so there is nothing to tell you how many people opened it, or on which devices. That is a deliberate trade, and the site says so ("No sign-up, no tracking").
+- **Site traffic is not tracked.** The app has no analytics by design, so there is nothing to tell you how many people opened it, or on which devices. That is a deliberate trade, and the site says so ("No sign-up, no tracking").
 - **If you want visitor counts later**, privacy-friendly options exist that do not use cookies: a cookieless hosted counter such as GoatCounter or Plausible, a self-hosted one such as Umami, or Cloudflare's web analytics if the site were ever served through Cloudflare. I have not added any of them and have not changed any code. If you do add one, change the privacy lines on the landing page, in the app's entry screen and in the README at the same time, because they currently say there is no analytics.
 - **Qualitative signals count most**: which questions people ask, which device failed, what they made, which screenshot they shared. Keep a running list in a text file.
 - Decide in advance what would make you carry on, so that you judge the launch by your own goal and not by someone else's numbers.

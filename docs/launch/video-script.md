@@ -23,7 +23,7 @@ On screen all the time: the law name in italic at bottom right (it reads like Ψ
 | 23.6 to 29.2 s | Phase | "Every epoch, the universe" / "rewrites its own laws of physics." | 23.6 s: the laws switch to "Defect Turbulence"; the chronicle message "Epoch 2: physics mutates" is sent and a sweep is triggered. The law name at bottom right changes. 26.8 s: the constants drift. | A sweep at 23.6 s; the key and mode follow the new laws. |
 | 29.4 s | Switches back to Fringes | None | The laws switch to "Spiral Vortices". | Harmony shifts with the new laws. |
 | 29.6 to 35.0 s | Fringes | "And everything you see" / "becomes music." | 33.0 s: a quantum fluctuation at the middle of the field. | The music is the point of this beat. |
-| 35.4 to 40.0 s | Fringes under a veil | End card on a 78% dark veil, fading in over 1 s: "Quanta", then in gold "madarauchiha-tech.github.io/quanta", then "Free and open source. Runs in your browser." | Field keeps running underneath. | Soundtrack fades out over the last second. |
+| 35.4 to 40.0 s | Fringes under a veil | End card on a 78% dark veil, fading in over 1 s: "Quanta", then in gold "quanta-universe.vercel.app", then "Free and open source. Runs in your browser." | Field keeps running underneath. | Soundtrack fades out over the last second. |
 
 Audio notes:
 - The soundtrack was rendered offline from the same synth the app uses (sound-engine seed 7) and follows the run's own score every half second. Its length is 40 s, 44.1 kHz stereo, with a one-second fade-out at the end.
@@ -42,7 +42,7 @@ Goal: one finger-on-screen demo that makes people ask "what is this?" in the fir
 
 ### What you need
 
-- A phone with a recent browser. Open https://madarauchiha-tech.github.io/quanta/play/ and choose **Enter with sound** (browsers will not play audio until you tap). Turn the phone's volume up and silent mode off.
+- A phone with a recent browser. Open https://quanta-universe.vercel.app/play/ and choose **Enter with sound** (browsers will not play audio until you tap). Turn the phone's volume up and silent mode off.
 - The app's own **Record** button saves a clip of up to 20 seconds, with the soundtrack, as a file named like `quanta-Ψ-7F3A.mp4` (Safari and some browsers) or `.webm` (some others; the app picks whatever the browser supports, so convert webm to mp4 for Instagram and TikTok if needed).
 - Important: Record captures only the field, with a small "Quanta Ψ-XXXX" watermark at the bottom left. It does not capture the buttons, the laws drawer or your finger. That makes clean footage, but it means you cannot show the dials with it. If you want the dials on screen, use the phone's own screen recording for that part.
 - The clip will be the shape of your phone screen (tall and narrow). Crop it to 9:16 and export at 1080 × 1920 in your editor.
@@ -65,7 +65,7 @@ Goal: one finger-on-screen demo that makes people ask "what is this?" in the fir
 | 9 to 15 s | A, 0:09 to 0:15 | Switch to the Life tool and tap two or three spots. | "Tap to seed species. Tiny neural brains eat, hunt and breed." |
 | 15 to 21 s | B, 0:00 to 0:06 | Entangle tool: drag out a region on one side. Then draw inside it. | "Entangle a region and its mirror copies you." |
 | 21 to 26 s | B, 0:06 to 0:11 | Switch to the Measure tool and tap the other side so it collapses. Then tap Big Bang. | "Measure it and it collapses. Or start a new Big Bang." |
-| 26 to 30 s | End card (edit) | Hold the last frame, slow-fade to the dark Quanta purple (#09081a). | "Quanta" large, then "Free. In your browser." and "madarauchiha-tech.github.io/quanta" |
+| 26 to 30 s | End card (edit) | Hold the last frame, slow-fade to the dark Quanta purple (#09081a). | "Quanta" large, then "Free. In your browser." and "quanta-universe.vercel.app" |
 
 Total: 30 s. Pacing: one change every five or six seconds. Leave the music audible at full level; add no voice-over, since the music is the voice.
 
@@ -86,7 +86,7 @@ Total: 30 s. Pacing: one change every five or six seconds. Leave the music audib
 
 ## (c) Screen-recorded walkthrough, about 85 seconds, with voice-over
 
-Capture on a desktop browser at 1920 × 1080, window maximised, at https://madarauchiha-tech.github.io/quanta/play/. Use your system's screen recorder and record the voice-over as a separate track after, reading to the picture. Turn on sound in the app so the music runs underneath at a low level (mix it about 15 dB under the voice). Keep the cursor visible and move it slowly.
+Capture on a desktop browser at 1920 × 1080, window maximised, at https://quanta-universe.vercel.app/play/. Use your system's screen recorder and record the voice-over as a separate track after, reading to the picture. Turn on sound in the app so the music runs underneath at a low level (mix it about 15 dB under the voice). Keep the cursor visible and move it slowly.
 
 Read at an unhurried pace. The voice-over word count is at the end of this section.
 
@@ -99,7 +99,7 @@ Read at an unhurried pace. The voice-over word count is at the end of this secti
 | 0:40 to 0:55 | Press L to open Laws. Hover the equation, click a symbol such as α to jump to its dial. Turn the evolve switch off. Push α and β to opposite signs; turbulence breaks out. | "Open the laws. Thirteen constants define the physics. Tap a symbol in the equation to find its dial. Every epoch the universe scores its own laws and mutates the next set. Turn that off and take the dials yourself. Push alpha and beta apart, and order falls to turbulence." |
 | 0:55 to 1:05 | Click a preset such as Chiral Waves. Press V to cycle Phase, Fringes, Probability. | "Start from a preset, or switch the view to fringes or probability." |
 | 1:05 to 1:15 | Click Share (toast: link copied). Click Record, wait a few seconds. | "Every universe has a name and a link that recreates it. Record saves a twenty-second clip with the music." |
-| 1:15 to 1:20 | Cut to the site end card: "Quanta" and "madarauchiha-tech.github.io/quanta". | "Quanta is free and open source. Nothing is tracked. Open it in any browser, or find the source on GitHub." |
+| 1:15 to 1:20 | Cut to the site end card: "Quanta" and "quanta-universe.vercel.app". | "Quanta is free and open source. Nothing is tracked. Open it in any browser, or find the source on GitHub." |
 
 Notes:
 - Before you record, check that the "Share" toast and the "Record" toast appear on your machine and are readable, and that nothing private is visible in the browser window (bookmarks bar, tabs, notifications).

@@ -4,7 +4,7 @@
 
 Quanta is a living, quantum-inspired field that runs on your graphics card, in your browser. Neural creatures evolve inside it, its laws of physics mutate every epoch, and everything you see becomes music.
 
-**[Open the universe](https://madarauchiha-tech.github.io/quanta/play/)** · [Website](https://madarauchiha-tech.github.io/quanta/) · [Watch the 40-second film](https://madarauchiha-tech.github.io/quanta/#film) · [Press kit](https://madarauchiha-tech.github.io/quanta/press/)
+**[Open the universe](https://quanta-universe.vercel.app/play/)** · [Website](https://quanta-universe.vercel.app/) · [Watch the 40-second film](https://quanta-universe.vercel.app/#film) · [Press kit](https://quanta-universe.vercel.app/press/)
 
 ![Quanta: spiral waves of phase with glowing creatures](site/assets/quanta.gif)
 
@@ -79,7 +79,7 @@ Every 3 steps each creature reads 12 inputs: amplitude in four directions and at
 ## Architecture
 
 ```
-site/                       deployed as-is to GitHub Pages (no build step)
+site/                       deployed as-is to Vercel (no build step)
   index.html                landing page with a live hero universe
   play/index.html           the app
   press/index.html          press kit

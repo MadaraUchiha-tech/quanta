@@ -3,7 +3,7 @@ import fs from 'node:fs';
 // Optional cross-browser check of a deployed Quanta site (WebKit = Safari's engine, plus Chrome).
 // Setup once: npm i --no-save playwright && npx playwright install webkit
 // Run: node tests/cross-browser.mjs [base-url]   (default: the live site)
-const B = process.argv[2] || 'https://madarauchiha-tech.github.io/quanta/';
+const B = process.argv[2] || 'https://quanta-universe.vercel.app/';
 const OUT = process.env.OUT || 'cross-browser-results';
 fs.mkdirSync(OUT, { recursive: true });
 const targets = [

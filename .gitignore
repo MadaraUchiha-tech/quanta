@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 /tmp/
 cross-browser-results/
+.vercel
+.env*

@@ -33,7 +33,7 @@ No sign-up, no tracking, MIT licensed. Links in the first comment. I would like 
 ## First comment
 
 ```
-Try it: https://madarauchiha-tech.github.io/quanta/play/
+Try it: https://quanta-universe.vercel.app/play/
 Source: https://github.com/MadaraUchiha-tech/quanta
 ```
 

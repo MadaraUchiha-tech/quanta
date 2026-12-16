@@ -32,7 +32,7 @@ Counted: 223 characters (limit 260).
 
 ## Links
 
-- Website: https://madarauchiha-tech.github.io/quanta/play/ (opens straight into the app. If the form wants a home page, use https://madarauchiha-tech.github.io/quanta/)
+- Website: https://quanta-universe.vercel.app/play/ (opens straight into the app. If the form wants a home page, use https://quanta-universe.vercel.app/)
 - Source code: https://github.com/MadaraUchiha-tech/quanta
 
 ## Pricing

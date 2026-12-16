@@ -29,7 +29,7 @@ Nothing here has been posted. One tailored post per subreddit, in the order the 
 
 This sub is for websites and is, as I understand it, strict about posts being a direct link to the site, with no editorialising and with limits on promoting your own work. Check the rules for whether a creator can post their own site, and for the required title style. If it is allowed, post it plain.
 
-Type: link post to https://madarauchiha-tech.github.io/quanta/play/ (lands in the app; there is a one-tap entry gate that offers sound or silence). Do not upload a video here.
+Type: link post to https://quanta-universe.vercel.app/play/ (lands in the app; there is a one-tap entry gate that offers sound or silence). Do not upload a video here.
 
 Title:
 
@@ -69,7 +69,7 @@ On top of that:
 
 Plain JavaScript and WebGL2, about 2,600 lines, no framework and no build step. It is not a real quantum simulation; the quantum bits (decoherence, tunnelling, entanglement as a mirror constraint) are borrowed mechanics.
 
-Try it: https://madarauchiha-tech.github.io/quanta/play/
+Try it: https://quanta-universe.vercel.app/play/
 Source (MIT): https://github.com/MadaraUchiha-tech/quanta
 
 The film above is rendered by the same engine, with the soundtrack it composed. Happy to answer questions about the shader or the audio.
@@ -94,7 +94,7 @@ Body: none, or one line: `Made with WebGL2. It runs live in your browser.`
 First comment:
 
 ```
-I made this. Each cell holds a complex number; brightness is its size and colour is its phase. The laws that drive it, thirteen constants, are scored and mutated by the universe itself about every 20 seconds, and the music is generated from the state of the field. Nothing is scripted in the app; the film uses a few scripted events. Run it yourself, no sign-up: https://madarauchiha-tech.github.io/quanta/play/ . Source: https://github.com/MadaraUchiha-tech/quanta
+I made this. Each cell holds a complex number; brightness is its size and colour is its phase. The laws that drive it, thirteen constants, are scored and mutated by the universe itself about every 20 seconds, and the music is generated from the state of the field. Nothing is scripted in the app; the film uses a few scripted events. Run it yourself, no sign-up: https://quanta-universe.vercel.app/play/ . Source: https://github.com/MadaraUchiha-tech/quanta
 ```
 
 ---
@@ -122,7 +122,7 @@ Quanta generates three layers at once.
 
 Every universe has a name and a share link that encodes the laws plus the Big Bang seed.
 
-It is a cellular automaton, not a real quantum simulation. Play: https://madarauchiha-tech.github.io/quanta/play/ . Source (MIT): https://github.com/MadaraUchiha-tech/quanta
+It is a cellular automaton, not a real quantum simulation. Play: https://quanta-universe.vercel.app/play/ . Source (MIT): https://github.com/MadaraUchiha-tech/quanta
 
 Which part would you want to see made more procedural?
 ```
@@ -153,7 +153,7 @@ Some details that might interest this sub:
 - About 2,600 lines of plain JavaScript, no framework, no build step; app code plus fonts are about 250 KB. It works offline and installs as a PWA.
 - There is a headless-Chrome end-to-end suite (7 checks) plus unit tests (12) and an offline audio check.
 
-Live: https://madarauchiha-tech.github.io/quanta/play/
+Live: https://quanta-universe.vercel.app/play/
 Source (MIT): https://github.com/MadaraUchiha-tech/quanta
 
 If you run it on a device where it is slow, or where float render targets are missing, I would like to know the device and browser.
@@ -182,7 +182,7 @@ The rule evolves: every epoch (~20 s) the system scores itself (entropy-like str
 
 On top: "quantum" effects implemented as local or paired rules (Born-rule collapse with probability |ψ|², random tunnelling, entanglement as two regions locked mirror-and-conjugate), and agents with small neural networks that read and write the field.
 
-It runs in the browser on the GPU. Play: https://madarauchiha-tech.github.io/quanta/play/ . Source (MIT): https://github.com/MadaraUchiha-tech/quanta
+It runs in the browser on the GPU. Play: https://quanta-universe.vercel.app/play/ . Source (MIT): https://github.com/MadaraUchiha-tech/quanta
 
 I would like pointers to prior work I should be citing, especially on rule spaces for continuous CAs.
 ```
@@ -212,7 +212,7 @@ Slow: the 13 constants of the field's physics. Every epoch (~20 s) the universe 
 
 I am not claiming open-ended evolution. The fitness for the laws is hand-designed, and the creatures' ecology has not been studied systematically. I would like to know whether people here see anything worth measuring, and what you would instrument first.
 
-Play: https://madarauchiha-tech.github.io/quanta/play/
+Play: https://quanta-universe.vercel.app/play/
 Source (MIT): https://github.com/MadaraUchiha-tech/quanta
 ```
 
@@ -239,7 +239,7 @@ Body:
 ```
 This is a free browser toy, not a physics result. The field is a classical complex-valued cellular automaton with a discrete complex Ginzburg–Landau update (the model behind spiral waves and defect turbulence in lasers and superconductors) and a chiral twist on the coupling. I added some effects named after quantum ideas (collapse with probability |ψ|², tunnelling, a mirror-and-conjugate "entanglement" constraint) because they make good mechanics. It has no Hilbert space and no unitary evolution, and I would not claim it simulates quantum mechanics.
 
-Interactive: https://madarauchiha-tech.github.io/quanta/play/
+Interactive: https://quanta-universe.vercel.app/play/
 Source: https://github.com/MadaraUchiha-tech/quanta
 
 I would welcome corrections on how I describe the Ginzburg–Landau part.

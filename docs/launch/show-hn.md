@@ -4,7 +4,7 @@ Nothing here has been posted. Read Hacker News's current Show HN rules (linked f
 
 **Post at:** Tuesday, Wednesday or Thursday, 19:00 to 20:00 IST. That is 08:30 to 09:30 US Eastern in winter, when the US East Coast starts work and Europe is still reading. Be at the keyboard for the first four hours after posting, which is 19:00 to 23:00 IST.
 
-**URL field:** https://madarauchiha-tech.github.io/quanta/play/ (straight into the app; the landing page is the fallback if you would rather lead with the film). HN readers prefer something they can try at once. A "Show HN" must be something people can run, and this is.
+**URL field:** https://quanta-universe.vercel.app/play/ (straight into the app; the landing page is the fallback if you would rather lead with the film). HN readers prefer something they can try at once. A "Show HN" must be something people can run, and this is.
 
 **Rules to keep to:** do not ask anyone for upvotes, in public or in private. Do not share the HN link with friends and ask them to vote; tell them it exists if they are curious and leave it there. Reply to comments yourself, in your own words.
 
@@ -37,7 +37,7 @@ Counted: primary = 66 characters, second alternate = 75, third alternate = 74 (l
 ## First comment (post it as soon as the submission is live)
 
 ```
-Hi HN, I made this. Quanta is a living field of complex numbers that runs on your GPU in the browser, with creatures and a synth on top. https://madarauchiha-tech.github.io/quanta/play/ (source: https://github.com/MadaraUchiha-tech/quanta, MIT).
+Hi HN, I made this. Quanta is a living field of complex numbers that runs on your GPU in the browser, with creatures and a synth on top. https://quanta-universe.vercel.app/play/ (source: https://github.com/MadaraUchiha-tech/quanta, MIT).
 
 What it is: each cell holds a complex number ψ, drawn as brightness = |ψ| and colour = phase. The dynamics are a discrete complex Ginzburg–Landau equation with a "chiral twist" on the neighbour coupling, plus a Lenia-style growth term driven by neighbour interference. A fragment shader does the update. The grid is small, at most 560 × 360 cells on desktop and smaller on phones, and is scaled up to the screen.
 
@@ -49,7 +49,7 @@ Things I think are interesting:
 - The creatures are not on the GPU. Each has a 12→8→5 network. The GPU reduces the field to a small coarse grid (amplitude, phase as cos/sin, activity) and that is read back to the CPU regularly, so the CPU never touches the full field. Creatures eat brightness, emit waves back into the field, hunt other species and breed with mutated brains. Up to about 380 alive at once.
 - Audio is generative Web Audio, not samples. The laws choose key and mode (seven modes, including hirajoshi and lydian), the phase spectrum chooses the chord, and the population sets tempo and arpeggio density. There is an offline audio check in the test suite that renders a run through an OfflineAudioContext, and the soundtrack of the 40-second film on the landing page was made that way.
 - No framework and no build step. About 2,600 lines of plain JavaScript and WebGL2. App code plus fonts is about 250 KB. It works offline after the first visit and installs as a PWA. No server, no account, no analytics.
-- Tests: 12 unit tests (the engine runs 12,000 steps), 7 end-to-end checks in headless Chrome, and the offline audio check. CI deploys to GitHub Pages.
+- Tests: 12 unit tests (the engine runs 12,000 steps), 7 end-to-end checks in headless Chrome, and the offline audio check. CI runs them on every push, and Vercel deploys the site.
 - Share links encode the 13 laws and the Big Bang seed in a short code, so a link reproduces a universe's starting point.
 
 What is honestly rough:

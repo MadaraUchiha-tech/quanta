@@ -4,6 +4,14 @@
   "private": true,
   "type": "module",
   "description": "A living quantum universe in your browser: an evolving complex field, neural lifeforms and generative music.",
+  "homepage": "https://quanta-universe.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MadaraUchiha-tech/quanta.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MadaraUchiha-tech/quanta/issues"
+  },
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.mjs",

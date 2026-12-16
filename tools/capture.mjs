@@ -69,10 +69,10 @@ if (what === 'film' || what === 'all') {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, 'f%05d.jpg'), '-i', path.join(dir, 'audio.wav'),
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-maxrate', '3200k', '-bufsize', '6400k', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-shortest', '-movflags', '+faststart', mp4]);
     jpeg(path.join(dir, 'f00090.jpg'), path.join(OUT, 'film-poster.jpg'));
-    // README GIF: 7 seconds of spirals and creatures, 720 px wide
+    // README GIF: 4 seconds of creatures crossing the spiral field, 480 px wide, about 4 MB
     const gif = path.join(OUT, 'quanta.gif');
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '30', '-t', '5', '-i', mp4, '-vf',
-      'fps=12,scale=600:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle', gif]);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '6.5', '-t', '4', '-i', mp4, '-vf',
+      'fps=12,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle', gif]);
     console.log('wrote quanta-film.mp4, film-poster.jpg, quanta.gif');
   } finally { await page.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 }

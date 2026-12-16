@@ -1,6 +1,6 @@
 # Press kit (draft)
 
-This is the text for the press page at https://madarauchiha-tech.github.io/quanta/press/ and for anyone who asks for a description. Everything here is a plain statement of what Quanta is and does. There are no quotes, no review excerpts and no usage numbers, because there are none to cite.
+This is the text for the press page at https://quanta-universe.vercel.app/press/ and for anyone who asks for a description. Everything here is a plain statement of what Quanta is and does. There are no quotes, no review excerpts and no usage numbers, because there are none to cite.
 
 ## One-line description
 
@@ -33,9 +33,9 @@ Counted: One-line: 25 words, 171 characters; 50-word: 50 words, 308 characters; 
 | Name | Quanta |
 | Tagline | A universe that rewrites its own physics. |
 | What it is | A browser app: a quantum-inspired cellular automaton with evolving neural creatures and a generative synth |
-| Live site | https://madarauchiha-tech.github.io/quanta/ |
-| The app | https://madarauchiha-tech.github.io/quanta/play/ |
-| Press kit | https://madarauchiha-tech.github.io/quanta/press/ |
+| Live site | https://quanta-universe.vercel.app/ |
+| The app | https://quanta-universe.vercel.app/play/ |
+| Press kit | https://quanta-universe.vercel.app/press/ |
 | Source code | https://github.com/MadaraUchiha-tech/quanta |
 | Licence | MIT for the code, images and film; fonts under the SIL Open Font License |
 | Price | Free |
@@ -50,7 +50,7 @@ Counted: One-line: 25 words, 171 characters; 50-word: 50 words, 308 characters; 
 | Music | Generative Web Audio synth. The laws choose key and mode (7 modes), the phase spectrum chooses the chord, population sets tempo and arpeggio density. |
 | Interaction | 5 tools (Vortex, Life, Measure, Vacuum, Entangle), 3 views (Phase, Fringes, Probability), 5 presets, live dials, keyboard shortcuts |
 | Sharing | A named universe (like Ψ-7F3A) with a link that encodes the laws and the Big Bang seed. Record: a 20-second clip with soundtrack and small watermark. Save image: PNG. |
-| Tests | 12 unit tests, 7 end-to-end checks in headless Chrome, an offline audio check. CI deploys to GitHub Pages. |
+| Tests | 12 unit tests, 7 end-to-end checks in headless Chrome, an offline audio check. CI runs them on every push; the site is hosted on Vercel. |
 | Also | A terminal edition in pure Python (`terminal/quanta.py`, standard library only) |
 
 An accurate way to describe it: "quantum-inspired". It is not a faithful quantum simulation, and the project says so.
@@ -64,7 +64,7 @@ An accurate way to describe it: "quantum-inspired". It is not a faithful quantum
 
 ## Assets
 
-All files are in the repository under `site/assets/` and are served from https://madarauchiha-tech.github.io/quanta/assets/. The press page at https://madarauchiha-tech.github.io/quanta/press/ should link the same files.
+All files are in the repository under `site/assets/` and are served from https://quanta-universe.vercel.app/assets/. The press page at https://quanta-universe.vercel.app/press/ should link the same files.
 
 | File | Path | Size | Notes |
 |------|------|------|-------|
