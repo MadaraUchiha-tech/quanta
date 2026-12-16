@@ -41,7 +41,7 @@ Counted: One-line: 25 words, 171 characters; 50-word: 50 words, 308 characters; 
 | Price | Free |
 | Maker | MadaraUchiha-tech (an individual maker; handle only) |
 | Platform | Any browser with WebGL2 and float render targets: recent Chrome, Edge, Firefox and Safari, including iOS 15 and later. Works on phones. Installable as a PWA. |
-| Technology | Plain JavaScript and WebGL2, Web Audio. No framework, no build step. About 2,600 lines of JavaScript. App code plus fonts about 300 KB. |
+| Technology | Plain JavaScript and WebGL2, Web Audio. No framework, no build step. About 2,600 lines of JavaScript. App code plus fonts about 250 KB. |
 | Privacy | No server, no account, no analytics, no cookies. Works offline after the first visit. |
 | Field | A complex number per cell. Discrete complex Ginzburg–Landau equation with a chiral twist on the neighbour coupling, plus a Lenia-style growth term. |
 | Quantum-inspired effects | Decoherence (Born-rule collapse with probability |ψ|²), tunnelling, entanglement (two regions locked as mirror image and complex conjugate), global observation |

@@ -23,7 +23,7 @@ What I learned building it:
 
 3. Test the parts you cannot see. The audio engine renders offline, so a test can check the music without a speaker. The same code made the soundtrack of the film.
 
-4. No framework and no build step was a good constraint. About 2,600 lines of JavaScript, roughly 300 KB with fonts, and it works offline.
+4. No framework and no build step was a good constraint. About 2,600 lines of JavaScript, about 250 KB with fonts, and it works offline.
 
 5. Be exact about what it is not. It is quantum-inspired, not a quantum simulation, and the page says so.
 

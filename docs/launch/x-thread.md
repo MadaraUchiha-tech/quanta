@@ -102,9 +102,9 @@ Asset: a screenshot or short Record clip of one universe you like. Replace the b
 ```
 Every Quanta universe has a name, like Ψ-7F3A, and a link that recreates it: the laws plus the Big Bang seed.
 
-This one is [universe name]. Where does it go from here?
+This one is Ψ-C75B. Where does it go from here?
 
-[paste the Share link]
+https://madarauchiha-tech.github.io/quanta/play/#u=AVVVWZmLooeHqqqAAL1wTM2AAImZgAARERmaAAAABA
 ```
 
 ### Standalone B (T+5 or later): a thing to try
@@ -122,7 +122,7 @@ https://madarauchiha-tech.github.io/quanta/play/
 Asset: `site/assets/fig-laws.jpg`
 
 ```
-How Quanta is built: plain JavaScript and WebGL2. No framework, no build step. App code and fonts come to about 300 KB, and it works offline after the first visit.
+How Quanta is built: plain JavaScript and WebGL2. No framework, no build step. App code and fonts come to about 250 KB, and it works offline after the first visit.
 
 12 unit tests, 7 headless-Chrome checks, an offline audio check.
 https://github.com/MadaraUchiha-tech/quanta

@@ -150,7 +150,7 @@ Some details that might interest this sub:
 - It needs WebGL2 with float render targets. It shows an explanation screen when that is missing instead of failing quietly.
 - The CPU only sees a coarse reduction of the field. A stats pass renders to a small RGBA8 target (|ψ|, cos φ, sin φ, activity) and that is read back with readPixels. Creatures, which have small neural networks, run on the CPU against that coarse grid and write waves back into the field.
 - Views: phase, fringes (interference pattern), probability.
-- About 2,600 lines of plain JavaScript, no framework, no build step; app code plus fonts are about 300 KB. It works offline and installs as a PWA.
+- About 2,600 lines of plain JavaScript, no framework, no build step; app code plus fonts are about 250 KB. It works offline and installs as a PWA.
 - There is a headless-Chrome end-to-end suite (7 checks) plus unit tests (12) and an offline audio check.
 
 Live: https://madarauchiha-tech.github.io/quanta/play/
