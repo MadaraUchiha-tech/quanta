@@ -103,4 +103,10 @@ Yes. Share copies a link that recreates your universe (the laws plus the Big Ban
 Yes, MIT licence: https://github.com/MadaraUchiha-tech/quanta
 
 **What will you add next?**
-Fill this in before launch with what you actually plan to do. Do not promise features you have not decided to build.
+This is the plan, in rough order. These are plans, not dated promises, and I will change course based on what people actually do with it.
+
+1. **Mobile apps.** Quanta already installs from the browser as an app and works offline. Next is an App Store and Play Store version built from the same code, so it is easier to find and can use things like haptics when you touch the field.
+2. **More laws of physics.** New kinds of field to choose from alongside the current one: a Schrödinger-style mode, reaction–diffusion chemistry, two fields that interact, and wider neighbourhoods. The universe would be able to evolve between them, not only within one.
+3. **Community universe sharing.** An optional gallery where people publish a universe they found (its link and a short clip), browse other people's, and remix them. The app itself stays free of accounts and tracking; the gallery would be opt-in.
+
+Two smaller additions may land first because they are quick: longer recordings, and MIDI output so musicians can play the universe through their own instruments.

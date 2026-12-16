@@ -9,7 +9,10 @@
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "test:audio": "node tests/audio-check.mjs",
-    "serve": "node tests/serve.mjs"
+    "serve": "node tests/serve.mjs",
+    "test:browsers": "node tests/cross-browser.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

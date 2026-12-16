@@ -19,7 +19,7 @@ export class Runtime {
     this.canvas = canvas;
     this.sim = new GLField(canvas, {
       seed,
-      cellPx: opts.cellPx ?? (small ? 4 : 4),
+      cellPx: opts.cellPx ?? (small ? 3 : 4),
       maxW: opts.maxW ?? (small ? 260 : 560),
       maxH: opts.maxH ?? (small ? 460 : 360),
       speciesColors: SPECIES_COLORS,

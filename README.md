@@ -108,6 +108,7 @@ npm run serve            # http://localhost:8080
 npm test                 # unit tests
 npm run test:e2e         # 7 end-to-end checks in headless Chrome
 npm run test:audio       # renders 20 s of the synth offline and checks it for clipping and clicks
+npm run test:browsers    # live site in WebKit (Safari engine) and Chrome, desktop and phone (needs: npm i --no-save playwright && npx playwright install webkit)
 node tools/capture.mjs   # rebuild screenshots, OG card, film and GIF (needs ffmpeg)
 ```
 
@@ -126,4 +127,4 @@ There is no server, no account, no analytics and no cookies. The simulation and 
 
 ## License
 
-[MIT](LICENSE). Fonts: STIX Two and Hanken Grotesk, both under the SIL Open Font License.
+[MIT](LICENSE), for the code and for every image and video in `site/assets` (including the film), so they can be reused freely. Fonts: STIX Two and Hanken Grotesk, both under the SIL Open Font License (texts in `site/fonts`).

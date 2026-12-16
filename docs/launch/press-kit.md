@@ -37,7 +37,7 @@ Counted: One-line: 25 words, 171 characters; 50-word: 50 words, 308 characters; 
 | The app | https://madarauchiha-tech.github.io/quanta/play/ |
 | Press kit | https://madarauchiha-tech.github.io/quanta/press/ |
 | Source code | https://github.com/MadaraUchiha-tech/quanta |
-| Licence | MIT |
+| Licence | MIT for the code, images and film; fonts under the SIL Open Font License |
 | Price | Free |
 | Maker | MadaraUchiha-tech (an individual maker; handle only) |
 | Platform | Any browser with WebGL2 and float render targets: recent Chrome, Edge, Firefox and Safari, including iOS 15 and later. Works on phones. Installable as a PWA. |
@@ -82,14 +82,14 @@ All files are in the repository under `site/assets/` and are served from https:/
 
 Other files in the same folder: `icon-180.png`, `icon-192.png`, `icon-maskable-512.png`, `favicon-32.png`.
 
-Usage: you may use these assets to write about or link to Quanta. The code is MIT licensed. Check the repository's licence file for the terms that apply to the images and the film, and, if they are not stated there, add a line to the press page before you tell people they are free to reuse.
+Usage: the images and the film are released under the MIT licence, like the code (see the repository's `LICENSE` and the press page). Anyone may use them, in coverage or elsewhere. A link to the live site is appreciated but not required.
 
 ## Credits
 
 - Made by MadaraUchiha-tech.
 - Typefaces: STIX Two (title and body text, equations) and Hanken Grotesk (interface), both under the SIL Open Font License.
 - Ideas borrowed, with thanks: the Ginzburg–Landau equation (a classic model of spiral waves and vortices in superconductors, lasers and chemical systems), and Lenia (continuous cellular automata with a growth function) for the growth term.
-- Source code: MIT licence.
+- Source code, images and film: MIT licence.
 
 ## Contact
 

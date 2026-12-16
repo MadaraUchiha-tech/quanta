@@ -30,7 +30,7 @@ Live: https://madarauchiha-tech.github.io/quanta/ . App: https://madarauchiha-te
 6. **Fill the placeholders.** Done for the X post (it now shows Ψ-C75B with a real share link; check it opens the universe you want). Still open: the "What will you add next?" answer in `product-hunt.md`, and whether to add a line about the devices you have tested.
 7. **Check the GitHub repository front page.** Description, topics, social preview image, README first screen, licence, green CI.
 8. **Check the facts once more.** Compare the numbers in each draft with the code and the site (13 constants, 12 → 8 → 5 network, about 380 creatures, 7 audio modes, 5 tools, 3 views, 5 presets, 12 unit tests, 7 end-to-end checks, about 2,600 lines of JavaScript, about 250 KB for the app page). If any has changed, change it everywhere.
-9. **Check the press page for the asset files.** Make sure every file in the asset list in `press-kit.md` can be downloaded from the live site, and decide what licence applies to the images and the film.
+9. **Check the press page for the asset files.** Make sure every file in the asset list in `press-kit.md` can be downloaded from the live site, and decide what licence applies to the images and the film. Done: every asset downloads from the live site, and the images and film are MIT, stated in `LICENSE`, the README and the press page.
 10. **Clear your calendar for the launch hours.** Posts need you to answer comments for hours (see `launch-plan.md`).
 11. **Do not ask anyone for upvotes, stars or shares.** Ask people to try it, and thank them.
 
