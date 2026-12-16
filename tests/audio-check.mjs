@@ -92,6 +92,7 @@ try {
 } finally {
   chrome.kill('SIGKILL');
   server.close();
-  fs.rmSync(profile, { recursive: true, force: true });
+  await new Promise((r) => (chrome.exitCode !== null ? r() : chrome.once('exit', r)));
+  try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* temp dir; the OS cleans it */ }
   process.exit(exitCode);
 }

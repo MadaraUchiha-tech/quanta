@@ -100,7 +100,12 @@ export async function launch({ width = 1280, height = 800, dpr = 1, mobile = fal
       for (const type of ['keyDown', 'keyUp']) await send('Input.dispatchKeyEvent', { type, key, code, text: type === 'keyDown' && key.length === 1 ? key : undefined });
     },
     sleep,
-    async close() { try { ws.close(); } catch {} chrome.kill('SIGKILL'); await sleep(200); fs.rmSync(profile, { recursive: true, force: true }); },
+    async close() {
+      try { ws.close(); } catch {}
+      chrome.kill('SIGKILL');
+      await new Promise((r) => (chrome.exitCode !== null ? r() : chrome.once('exit', r)));
+      try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* temp dir; the OS cleans it */ }
+    },
   };
   await page.viewport(width, height, dpr, mobile);
   return page;
