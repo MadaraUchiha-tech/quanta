@@ -96,7 +96,8 @@ for (const [name, type, ctxOpts, launchOpts = {}] of targets) {
     } catch (e) { r.offlineErr = String(e).slice(0, 120); }
     await context.setOffline(false);
     ok('works offline after first visit', sw && offline, `sw=${sw}`);
-    const real = errors.filter((e) => !/net::ERR_INTERNET_DISCONNECTED|Failed to load resource|offline/i.test(e));
+    // WebKit's own media-control icons fail to load in headless mode; that is the engine, not Quanta
+    const real = errors.filter((e) => !/net::ERR_INTERNET_DISCONNECTED|Failed to load resource|offline|Button failed to load, iconName =/i.test(e));
     ok('no page errors', real.length === 0, real.slice(0, 3).join(' | '));
   } catch (e) {
     r.checks.crash = 'FAIL ' + String(e).split('\n')[0];
