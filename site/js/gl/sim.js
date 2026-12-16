@@ -18,7 +18,8 @@ precision highp sampler2D;
 uniform sampler2D uState;
 uniform ivec2 uSize;
 vec2 cmul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
-ivec2 wrap(ivec2 c) { return ivec2((c.x % uSize.x + uSize.x) % uSize.x, (c.y % uSize.y + uSize.y) % uSize.y); }
+// '%' on negative ints is undefined in GLSL ES 3.0, so wrap with floor() instead
+ivec2 wrap(ivec2 c) { return c - uSize * ivec2(floor(vec2(c) / vec2(uSize))); }
 vec4 at4(ivec2 c) { return texelFetch(uState, wrap(c), 0); }
 vec2 at(ivec2 c) { return at4(c).rg; }
 vec2 wrapDelta(vec2 d) { vec2 s = vec2(uSize); return d - s * floor(d / s + 0.5); }
