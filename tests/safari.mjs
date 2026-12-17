@@ -65,8 +65,13 @@ try {
   const png = await jsAsync('const done = arguments[arguments.length - 1]; __quanta.rt.snapshot().then(b => done(b ? b.size : 0), () => done(0));');
   check('save image produces a PNG', png > 20000, `${(png / 1024).toFixed(0)} KB`);
 
-  // capture the clip the Record button would download, instead of letting Safari save it
-  await js(`window.__clip = null; HTMLAnchorElement.prototype.click = function () { if (this.download) fetch(this.href).then(r => r.blob()).then(b => { window.__clip = { name: this.download, size: b.size, type: b.type }; }); }; return true;`);
+  // capture the clip the Record button would download, instead of letting Safari save it.
+  // The site's CSP (connect-src 'self') rightly blocks fetch() of blob: URLs, so read the
+  // Blob where it is turned into a download URL instead.
+  await js(`window.__clip = null; window.__blobs = new Map();
+    const make = URL.createObjectURL; URL.createObjectURL = function (b) { const u = make.call(URL, b); if (b instanceof Blob) __blobs.set(u, b); return u; };
+    HTMLAnchorElement.prototype.click = function () { const b = __blobs.get(this.href); if (this.download && b) window.__clip = { name: this.download, size: b.size, type: b.type }; };
+    return true;`);
   const canRecord = await js('return !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream);');
   if (canRecord) {
     await click('#recordBtn'); await sleep(4000); await click('#recordBtn');
