@@ -108,6 +108,7 @@ npm run serve            # http://localhost:8080
 npm test                 # unit tests
 npm run test:e2e         # 7 end-to-end checks in headless Chrome
 npm run test:audio       # renders 20 s of the synth offline and checks it for clipping and clicks
+npm run test:safari      # the live site in real Safari (one-time: sudo safaridriver --enable, then Safari → Settings → Developer → Allow remote automation)
 npm run test:browsers    # live site in WebKit (Safari engine) and Chrome, desktop and phone (needs: npm i --no-save playwright && npx playwright install webkit)
 node tools/capture.mjs   # rebuild screenshots, OG card, film and GIF (needs ffmpeg)
 ```

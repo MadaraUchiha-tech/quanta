@@ -18,7 +18,8 @@
     "test:e2e": "node tests/e2e.mjs",
     "test:audio": "node tests/audio-check.mjs",
     "serve": "node tests/serve.mjs",
-    "test:browsers": "node tests/cross-browser.mjs"
+    "test:browsers": "node tests/cross-browser.mjs",
+    "test:safari": "node tests/safari.mjs"
   },
   "engines": {
     "node": ">=20"
