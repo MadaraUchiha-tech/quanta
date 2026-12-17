@@ -87,7 +87,7 @@ md += `## Already done (16 Dec 2026)\n\n`;
 for (const d of [
   `Site live at ${link(SITE, SITE)} with robots.txt and sitemap.xml`,
   `GitHub release ${link('v1.0.0', `${REPO}/releases/tag/v1.0.0`)} published`,
-  `Pull requests opened: ${link('awesome-cellular-automata #16', 'https://github.com/vovanmozg/awesome-cellular-automata/pull/16')}, ${link('awesome-artificial-life #11', 'https://github.com/jetnew/awesome-artificial-life/pull/11')}`,
+  `Listed in awesome-cellular-automata (${link('PR #16', 'https://github.com/vovanmozg/awesome-cellular-automata/pull/16')} merged 17 Dec: "looks awesome!"); ${link('awesome-artificial-life #11', 'https://github.com/jetnew/awesome-artificial-life/pull/11')} awaiting review`,
   'All three pages submitted to Bing, Yandex and Seznam through IndexNow (accepted, HTTP 202)',
   'AI-assistance disclosure added to every first-person draft',
 ]) md += `- ✅ ${d}\n`;
