@@ -77,4 +77,29 @@ if (what === 'film' || what === 'all') {
   } finally { await page.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
+if (what === 'vertical' || what === 'all') {
+  // 9:16 cut of the same film for Reels, TikTok and Shorts (1080×1920, same soundtrack)
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'quanta-vert-'));
+  const page = await launch({ width: 720, height: 1280 });
+  try {
+    await page.goto(`${origin}/__tests/capture/film.html?w=1080&h=1920`);
+    await page.waitFor('window.__filmReady', 60000);
+    const total = await page.eval('film.total');
+    let i = 0;
+    while (i < total) {
+      const frames = await page.eval('film.next(20)');
+      for (const d of frames) fs.writeFileSync(path.join(dir, `f${String(i++).padStart(5, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64'));
+      if (i % 300 === 0) console.log(`  frame ${i}/${total}`);
+    }
+    fs.writeFileSync(path.join(dir, 'audio.wav'), Buffer.from(await page.eval('film.audio()'), 'base64'));
+    const out = path.join(ROOT, 'docs', 'launch', 'media');
+    fs.mkdirSync(out, { recursive: true });
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, 'f%05d.jpg'), '-i', path.join(dir, 'audio.wav'),
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '6000k', '-bufsize', '12000k', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+      '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', path.join(out, 'quanta-vertical.mp4')]);
+    jpeg(path.join(dir, 'f00090.jpg'), path.join(out, 'quanta-vertical-cover.jpg'));
+    console.log('wrote docs/launch/media/quanta-vertical.mp4 and quanta-vertical-cover.jpg');
+  } finally { await page.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
 server.close();

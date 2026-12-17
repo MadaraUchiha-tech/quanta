@@ -58,14 +58,14 @@ const [phName, phTagline, phDesc] = blocks(ph);
 
 const rows = [];
 const step = (n, time, what, how) => rows.push({ n, time, what, how });
-step(-7, 'any time', 'Freeze the code. Test on a real iPhone and a real Android phone (sound, Record, Share, offline).', 'Fix anything you find, push, and Vercel redeploys.');
+step(-7, 'any time', 'Freeze the code. If you can borrow an Android phone, give it the same 10-minute test you gave the iPhone.', 'Fix anything you find, push, and Vercel redeploys.');
 step(-7, 'any time', 'Check link previews', `${link('Facebook debugger', `https://developers.facebook.com/tools/debug/?q=${enc(SITE)}`)} · ${link('LinkedIn Post Inspector', `https://www.linkedin.com/post-inspector/inspect/${enc(SITE)}`)}`);
 step(-6, 'any time', 'Upload the GitHub social preview (site/assets/og.jpg)', link('Repository settings', `${REPO}/settings`));
 step(-6, 'any time', 'Register the site with search engines', `${link('Google Search Console', 'https://search.google.com/search-console/welcome')} (add the URL-prefix property, verify with the HTML tag, submit sitemap.xml) · ${link('Bing Webmaster Tools', 'https://www.bing.com/webmasters')}`);
 step(-6, 'any time', 'Awesome lists: check the two open pull requests; answer any maintainer comments', `${link('awesome-cellular-automata #16', 'https://github.com/vovanmozg/awesome-cellular-automata/pull/16')} · ${link('awesome-artificial-life #11', 'https://github.com/jetnew/awesome-artificial-life/pull/11')}`);
 step(-5, 'evening', 'Soft launch, round 1: send the app link to 5–10 friends who will tell you the truth', `Copy: "I made a browser toy and would love blunt feedback before I post it anywhere: ${APP} (best with sound and headphones). What confused you?"`);
 step(-3, 'evening', 'Soft launch, round 2: a few more people; record one clip on a phone with the Record button', 'See video-script.md, part (b)');
-step(-2, 'any time', 'Create the Product Hunt draft and schedule it for T+1 00:01 Pacific (13:31 IST)', `${link('Product Hunt: new product', 'https://www.producthunt.com/posts/new')}. Name: **${phName}** · Tagline: **${phTagline}** · Description in product-hunt.md`);
+step(-2, 'any time', 'Create the Product Hunt draft and schedule it for T+1 00:01 Pacific (13:31 IST)', `${link('Product Hunt: new product', 'https://www.producthunt.com/posts/new')}. Name: **${phName}** · Tagline: **${phTagline}** · Description in product-hunt.md · Gallery and thumbnail ready in docs/launch/media`);
 step(0, '19:00 IST', `Show HN: "${hnTitle}"`, `${link('Open the pre-filled submission', hnLink)}, then post the first comment from show-hn.md straight away. Stay for 4 hours.`);
 step(0, '19:30 IST', 'X thread: post 1 with the film uploaded natively (sound on), then posts 2–7 as replies', `Compose by hand (intents cannot attach video): ${link('X composer', 'https://x.com/compose/post')}. Counts: ${xPosts.slice(0, 7).map(xWeighted).join(', ')} of 280.`);
 step(1, '13:31 IST', 'Product Hunt goes live (scheduled). Post the maker comment at once.', 'Reply to every comment until about 23:30 IST.');
@@ -77,6 +77,7 @@ for (const [n, s] of [[2, 'creativecoding'], [3, 'generative'], [4, 'proceduralg
   step(n, '19:00 IST', `r/${r.name}${r.video ? ' (upload the film or a clip natively, title below)' : ''}`, `${link('Open pre-filled', r.href)}${r.video ? ' (then attach the video)' : ''}`);
 }
 step(3, 'any time', 'Newsletters and showcases: submit through their own forms only', 'See launch-plan.md, "Where to send it".');
+step(3, '19:30 IST', 'Post the vertical film (docs/launch/media/quanta-vertical.mp4) on Reels, TikTok and Shorts. Caption: "A universe that rewrites its own physics. Free in your browser: quanta-universe.vercel.app"', `${link('TikTok upload', 'https://www.tiktok.com/upload')} · ${link('YouTube Studio (Shorts)', 'https://studio.youtube.com/')} · ${link('Instagram', 'https://www.instagram.com/')}`);
 step(5, 'any time', 'Consider awesome-creative-coding (its 2-week wait ended 30 Dec): see awesome-lists.md', link('awesome-creative-coding', 'https://github.com/terkelg/awesome-creative-coding'));
 step(5, 'any time', 'X standalone post A (a universe you like, with its share link)', link('Open pre-filled', xIntent(xPosts[7] || '')));
 step(7, 'any time', 'Review: what worked, what people asked for; decide on a second wave', 'GitHub stars and traffic: ' + link('repository insights', `${REPO}/graphs/traffic`));
@@ -90,6 +91,8 @@ for (const d of [
   `Listed in awesome-cellular-automata (${link('PR #16', 'https://github.com/vovanmozg/awesome-cellular-automata/pull/16')} merged 17 Dec: "looks awesome!"); ${link('awesome-artificial-life #11', 'https://github.com/jetnew/awesome-artificial-life/pull/11')} awaiting review`,
   'All three pages submitted to Bing, Yandex and Seznam through IndexNow (accepted, HTTP 202)',
   'AI-assistance disclosure added to every first-person draft',
+  'Tested: a real iPhone (you), real Safari 27.2 (12/12), and Chrome, Firefox and Safari’s engine on desktop and phone sizes (60/60)',
+  'Launch media made: vertical film for Reels, TikTok and Shorts, Product Hunt gallery and thumbnail (docs/launch/media)',
 ]) md += `- ✅ ${d}\n`;
 md += `\n## Schedule\n\n`;
 md += `| ✓ | Day | Time | Step | How |\n|---|-----|------|------|-----|\n`;

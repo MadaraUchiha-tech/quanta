@@ -43,6 +43,8 @@ Hi HN, I made this. Quanta is a living field of complex numbers that runs on you
 
 How it was made: Built with heavy help from Claude Code, an AI coding assistant. I'm here to answer questions about the physics, the code and how working that way went.
 
+Tested in Chrome, Firefox and Safari on macOS and on a real iPhone; Android so far only in emulation, so reports from Android phones are welcome.
+
 What it is: each cell holds a complex number ψ, drawn as brightness = |ψ| and colour = phase. The dynamics are a discrete complex Ginzburg–Landau equation with a "chiral twist" on the neighbour coupling, plus a Lenia-style growth term driven by neighbour interference. A fragment shader does the update. The grid is small, at most 560 × 360 cells on desktop and smaller on phones, and is scaled up to the screen.
 
 Not real quantum mechanics. I borrowed the vocabulary (decoherence as Born-rule collapse with probability |ψ|², tunnelling, entanglement as two regions locked as mirror image plus complex conjugate, global observation) because they make good, legible mechanics. It is a cellular automaton tuned to look alive, and the page says so.

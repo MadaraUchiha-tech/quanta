@@ -1,4 +1,4 @@
-import { webkit, chromium, devices } from 'playwright';
+import { webkit, chromium, firefox, devices } from 'playwright';
 import fs from 'node:fs';
 // Optional cross-browser check of a deployed Quanta site (WebKit = Safari's engine, plus Chrome).
 // Setup once: npm i --no-save playwright && npx playwright install webkit
@@ -11,12 +11,13 @@ const targets = [
   ['WebKit iPhone 15', webkit, { ...devices['iPhone 15'] }],
   ['Chrome desktop', chromium, { viewport: { width: 1440, height: 900 } }, { channel: 'chrome' }],
   ['Chrome Android (Pixel 7)', chromium, { ...devices['Pixel 7'] }, { channel: 'chrome' }],
+  ['Firefox desktop', firefox, { viewport: { width: 1440, height: 900 } }, { firefoxUserPrefs: { 'media.autoplay.default': 0, 'media.autoplay.blocking_policy': 0 } }],
 ];
 const results = [];
 for (const [name, type, ctxOpts, launchOpts = {}] of targets) {
   const r = { name, checks: {} };
   const ok = (k, v, note = '') => { r.checks[k] = v ? 'pass' : `FAIL ${note}`; };
-  const browser = await type.launch({ headless: true, ...launchOpts, args: launchOpts.channel ? ['--autoplay-policy=no-user-gesture-required'] : [] });
+  const browser = await type.launch({ headless: true, ...launchOpts, ...(launchOpts.channel ? { args: ['--autoplay-policy=no-user-gesture-required'] } : {}) });
   const context = await browser.newContext({ ...ctxOpts, acceptDownloads: true });
   const page = await context.newPage();
   const errors = [];

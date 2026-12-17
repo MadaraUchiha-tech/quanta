@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="/css/base.css">
-<style>html,body{margin:0;background:#09081a}#c{width:1280px;height:720px;display:block}</style></head>
+<style>html,body{margin:0;background:#09081a}#c{display:block}</style></head>
 <body><canvas id="c"></canvas><script type="module">
 // Scripted 40-second film, rendered frame by frame from the real engine.
 import { Runtime } from '/js/runtime.js';
@@ -8,10 +8,17 @@ import { Rule } from '/js/engine/rule.js';
 import { SoundEngine } from '/js/audio.js';
 
 const FPS = 30, SECONDS = 40, STEPS_PER_FRAME = 4;
+// ?w=1080&h=1920 renders the vertical (9:16) cut; the default is the 1280×720 film
+const Q = new URLSearchParams(location.search);
+const OW = +Q.get('w') || 1280, OH = +Q.get('h') || 720;
+const VERT = OH > OW;
+const U = Math.min(OW, OH) / 720;            // type scale: 1 for the 720p film
+const cv = document.getElementById('c');
+cv.style.width = `${OW / (VERT ? 1.5 : 1)}px`; cv.style.height = `${OH / (VERT ? 1.5 : 1)}px`;
 await document.fonts.load('600 64px "STIX Two Text"');
 await document.fonts.load('italic 400 32px "STIX Two Text"');
 await document.fonts.load('500 24px "Hanken Grotesk"');
-const rt = new Runtime(document.getElementById('c'), { rule: Rule.preset(3), seed: 20261216, maxW: 400, maxH: 230 });
+const rt = new Runtime(cv, { rule: Rule.preset(3), seed: 20261216, maxW: VERT ? 240 : 400, maxH: VERT ? 420 : 230 });
 rt.view = 1;
 const W = () => rt.world;
 W().auto = false;
@@ -20,7 +27,7 @@ for (let i = 0; i < 160; i++) W().tick(4);   // let the spirals form before the 
 W().life.agents.splice(0, Math.floor(W().life.agents.length * 0.6));
 W().cues = [];
 const out = document.createElement('canvas');
-out.width = 1280; out.height = 720;
+out.width = OW; out.height = OH;
 const ctx = out.getContext('2d');
 const scores = [];
 
@@ -49,41 +56,67 @@ const captions = [
 ];
 const fade = (t, a, b, f = 0.6) => Math.max(0, Math.min(1, (t - a) / f, (b - t) / f));
 
+function wrap(text, maxW) {             // greedy word wrap at the current font
+  const words = text.split(' '); const lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  return lines;
+}
+
 function overlay(t) {
-  ctx.drawImage(rt.canvas, 0, 0, 1280, 720);
+  const SW = OW, H = OH, cx = SW / 2, pad = 64 * U;
+  ctx.drawImage(rt.canvas, 0, 0, SW, H);
   ctx.textBaseline = 'alphabetic';
   ctx.shadowColor = 'rgba(9,8,26,0.95)';
   // opening title
   const ta = fade(t, 0.5, 5.4, 0.9);
   if (ta > 0) {
-    ctx.fillStyle = `rgba(9,8,26,${0.35 * ta})`; ctx.fillRect(0, 0, 1280, 720);
-    ctx.globalAlpha = ta; ctx.textAlign = 'center'; ctx.shadowBlur = 40;
-    ctx.fillStyle = '#ede8ff'; ctx.font = '600 112px "STIX Two Text"'; ctx.fillText('Quanta', 640, 360);
-    ctx.font = 'italic 400 34px "STIX Two Text"'; ctx.fillText('a universe that rewrites its own physics', 640, 420);
+    ctx.fillStyle = `rgba(9,8,26,${0.35 * ta})`; ctx.fillRect(0, 0, SW, H);
+    ctx.globalAlpha = ta; ctx.textAlign = 'center'; ctx.shadowBlur = 40 * U;
+    ctx.fillStyle = '#ede8ff'; ctx.font = `600 ${112 * U}px "STIX Two Text"`; ctx.fillText('Quanta', cx, H / 2);
+    ctx.font = `italic 400 ${34 * U}px "STIX Two Text"`;
+    wrap('a universe that rewrites its own physics', SW - 2 * pad).forEach((l, i) => ctx.fillText(l, cx, H / 2 + 60 * U + i * 44 * U));
     ctx.globalAlpha = 1;
   }
   for (const [a, b, l1, l2] of captions) {
     const al = fade(t, a, b);
     if (al <= 0) continue;
-    const grad = ctx.createLinearGradient(0, 500, 0, 720);
-    grad.addColorStop(0, 'rgba(9,8,26,0)'); grad.addColorStop(1, `rgba(9,8,26,${0.75 * al})`);
-    ctx.fillStyle = grad; ctx.fillRect(0, 500, 1280, 220);
-    ctx.globalAlpha = al; ctx.textAlign = 'left'; ctx.shadowBlur = 24; ctx.fillStyle = '#ede8ff';
-    ctx.font = '500 40px "STIX Two Text"'; ctx.fillText(l1, 64, 610);
-    ctx.fillText(l2, 64, 660);
+    ctx.font = `500 ${(VERT ? 46 : 40) * U}px "STIX Two Text"`;
+    // landscape keeps the two written lines; vertical wraps the whole caption as one balanced paragraph
+    let lines = [...wrap(l1, SW - 2 * pad), ...wrap(l2, SW - 2 * pad)];
+    if (VERT) {
+      const text = `${l1} ${l2}`;
+      let best = wrap(text, SW - 2 * pad);
+      const n = best.length;
+      for (let w = SW - 2 * pad; w > (SW - 2 * pad) * 0.55; w -= 8) {           // narrowest width with the same line count
+        const tryL = wrap(text, w);
+        if (tryL.length > n) break;
+        best = tryL;
+      }
+      lines = best;
+    }
+    const lh = (VERT ? 60 : 50) * U;
+    const base = VERT ? H * 0.78 : H - 60 * U - (lines.length - 1) * lh;   // vertical: above the app UI of Reels/TikTok
+    const gTop = base - lh * 1.6;
+    const grad = ctx.createLinearGradient(0, gTop, 0, H);
+    grad.addColorStop(0, 'rgba(9,8,26,0)'); grad.addColorStop(0.25, `rgba(9,8,26,${0.65 * al})`); grad.addColorStop(1, `rgba(9,8,26,${0.8 * al})`);
+    ctx.fillStyle = grad; ctx.fillRect(0, gTop, SW, H - gTop);
+    ctx.globalAlpha = al; ctx.textAlign = VERT ? 'center' : 'left'; ctx.shadowBlur = 24 * U; ctx.fillStyle = '#ede8ff';
+    lines.forEach((l, i) => ctx.fillText(l, VERT ? cx : pad, base + i * lh));
     ctx.globalAlpha = 1;
   }
-  // law name, bottom right, like the app
-  ctx.shadowBlur = 16; ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(237,232,255,0.8)';
-  ctx.font = 'italic 400 26px "STIX Two Text"'; ctx.fillText(W().rule.name, 1216, 660);
+  // law name, like the app
+  ctx.shadowBlur = 16 * U; ctx.textAlign = VERT ? 'center' : 'right'; ctx.fillStyle = 'rgba(237,232,255,0.8)';
+  ctx.font = `italic 400 ${26 * U}px "STIX Two Text"`; ctx.fillText(W().rule.name, VERT ? cx : SW - pad, VERT ? 150 * U : H - 60 * U);
   // end card
   const ea = fade(t, 35.4, 60, 1.0);
   if (ea > 0) {
-    ctx.fillStyle = `rgba(9,8,26,${0.78 * ea})`; ctx.fillRect(0, 0, 1280, 720);
-    ctx.globalAlpha = ea; ctx.textAlign = 'center'; ctx.shadowBlur = 30; ctx.fillStyle = '#ede8ff';
-    ctx.font = '600 96px "STIX Two Text"'; ctx.fillText('Quanta', 640, 330);
-    ctx.font = '500 30px "Hanken Grotesk"'; ctx.fillStyle = '#f5d680'; ctx.fillText('quanta-universe.vercel.app', 640, 400);
-    ctx.font = '400 24px "Hanken Grotesk"'; ctx.fillStyle = '#aaa3cf'; ctx.fillText('Free and open source. Runs in your browser.', 640, 448);
+    ctx.fillStyle = `rgba(9,8,26,${0.78 * ea})`; ctx.fillRect(0, 0, SW, H);
+    ctx.globalAlpha = ea; ctx.textAlign = 'center'; ctx.shadowBlur = 30 * U; ctx.fillStyle = '#ede8ff';
+    ctx.font = `600 ${96 * U}px "STIX Two Text"`; ctx.fillText('Quanta', cx, H / 2 - 30 * U);
+    ctx.font = `500 ${30 * U}px "Hanken Grotesk"`; ctx.fillStyle = '#f5d680'; ctx.fillText('quanta-universe.vercel.app', cx, H / 2 + 40 * U);
+    ctx.font = `400 ${24 * U}px "Hanken Grotesk"`; ctx.fillStyle = '#aaa3cf';
+    wrap('Free and open source. Runs in your browser.', SW - 2 * pad).forEach((l, i) => ctx.fillText(l, cx, H / 2 + 88 * U + i * 34 * U));
     ctx.globalAlpha = 1;
   }
   ctx.shadowBlur = 0;

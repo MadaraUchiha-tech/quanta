@@ -88,7 +88,7 @@ No. It is quantum-inspired. The field uses complex amplitudes and interference, 
 No. Open the link. If you like it you can install it as an app from your browser, and it keeps working offline after the first visit.
 
 **Does it work on my phone?**
-It is built for phones as well as desktops, on any browser with WebGL2 and float render targets (iOS 15 and later for Safari). If it will not start, the page tells you why. Tell me your device and I will look.
+Yes. It is tested on a real iPhone, and in Chrome, Firefox and Safari on a Mac. Android has been tested in emulation; if anything misbehaves on your Android phone, tell me the model and I will look. It needs WebGL2, which recent Chrome, Edge, Firefox and Safari (iOS 15 and later) have.
 
 **Why is there no sound?**
 Browsers do not allow audio until you tap. Choose "Enter with sound" on the first screen, or press S to toggle it.

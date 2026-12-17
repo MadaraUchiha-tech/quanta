@@ -4,6 +4,8 @@ Three pieces: (a) the shot list of the film that already exists, (b) a new 30-se
 
 ---
 
+> **Ready-made vertical cut:** `docs/launch/media/quanta-vertical.mp4` (1080×1920, 40 s, the same film re-framed with centred captions placed above the platforms' on-screen buttons, loudness normalised for phones) and its cover `quanta-vertical-cover.jpg`. Use it as-is, or record your own clip with the app's Record button as described in part (b).
+
 ## (a) The existing 40-second film
 
 File: `site/assets/quanta-film.mp4`. 1280 × 720, 30 frames per second, 40.0 s, H.264 video with AAC audio, 16.3 MB. Poster frame: `site/assets/film-poster.jpg`.
